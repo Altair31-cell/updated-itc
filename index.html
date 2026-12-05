@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroAlert | SDG 11 Sustainable Cities & Communities Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATIONAL HEADER -->
+    <header>
+        <div class="logo-container">
+            <h1>HydroAlert | SDG 11 Urban Flash Flood Monitoring System</h1>
+        </div>
+        <nav aria-label="Primary Navigation">
+            <ul>
+                <li><a href="#overview">1.0 SDG Overview</a></li>
+                <li><a href="#ucd-computing">2.0 UCD & Systems</a></li>
+                <li><a href="#ethics-recommendations">3.0 Ethics & Future</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 1: SYSTEM OVERVIEW & SDG ALIGNMENT -->
+        <section id="overview">
+            <h2>1.0 System Overview & Sustainable Development Alignment</h2>
+            
+            <article>
+                <h3>1.1 System Background & Core Purpose</h3>
+                <p><strong>HydroAlert</strong> is a real-time IoT river telemetry and multi-channel early warning platform engineered to monitor ultrasonic water level sensors and rainfall intensity metrics across critical riverbanks and bridges. Traditional disaster warning systems rely on manual river gauge observations and delayed radio broadcasts, which often fail to provide timely warnings to vulnerable urban populations during sudden nocturnal flash floods.</p>
+                <p>Core operational features include continuous ultrasonic sensor data streaming, automated multi-tier threshold evaluation (Normal, Advisory, Warning, Critical Evacuation), geo-targeted SMS/web push alert broadcasting to low-lying households, and centralized dashboard coordination for municipal disaster response teams.</p>
+            </article>
+
+            <article>
+                <h3>1.2 Target Audience & Core Tasks</h3>
+                <p>The primary target audience comprises disaster risk reduction and management (DRRM) officers, municipal engineers, and residents living in flood-prone informal riverine settlements.</p>
+                <p><strong>Core User Tasks:</strong></p>
+                <ul>
+                    <li>Monitoring real-time river water level gauges and precipitation rates across multiple municipal monitoring stations.</li>
+                    <li>Configuring custom multi-tier alert thresholds linked to automated siren triggers and municipal evacuation protocols.</li>
+                    <li>Executing emergency SMS and web broadcast alerts to designated barangay evacuation zones.</li>
+                    <li>Generating post-disaster water level logs and municipal compliance audit reports.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>1.3 SDG 11 Alignment Analysis</h3>
+                <p>HydroAlert directly aligns with <strong>UN Sustainable Development Goal 11 (Sustainable Cities and Communities)</strong>, specifically targeting <strong>SDG 11.5</strong> (significantly reducing deaths and economic losses caused by water-related disasters) and <strong>SDG 11.b</strong> (implementing integrated policies towards inclusion, resource efficiency, and disaster risk reduction). Rapid, unplanned urbanization in developing coastal and riverine cities severely increases impervious surface runoff, turning moderate tropical downpours into catastrophic flash floods that disproportionately devastate low-income informal communities lacking robust early warning infrastructure.</p>
+                <p>By transforming raw IoT sensor data into automated, life-saving evacuation advisories, HydroAlert bridges the critical gap between meteorological monitoring and grassroots community survival. Furthermore, the platform empowers municipal urban planners with empirical flood mapping data, enabling targeted capital investments in sustainable drainage channels, reinforced river dikes, and climate-resilient community shelters.</p>
+            </article>
+        </section>
+
+        <!-- SECTION 2: UCD & COMPUTING ANALYSIS -->
+        <section id="ucd-computing">
+            <h2>2.0 User-Centered Design & Computing Analysis</h2>
+
+            <!-- 2.1 UCD & System Architecture Analysis -->
+            <article>
+                <h3>2.1 UCD & System Architecture Analysis</h3>
+
+                <h4>User Profiles & Task Complexity</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User Role & Skill Level</th>
+                            <th>Core Task</th>
+                            <th>Step-by-Step Breakdown</th>
+                            <th>Operational Difficulty Evaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>DRRM Duty Officer</strong><br>(Intermediate technical literacy)</td>
+                            <td>Review Critical Flood Alert & Trigger Evacuation Broadcast</td>
+                            <td>1. Receive high-priority audio alarm on command center dashboard.<br>2. Inspect red-flagged station graph (Water level > 4.5m).<br>3. Verify downstream rainfall saturation rate.<br>4. Authorize and dispatch automated SMS/siren evacuation alert.</td>
+                            <td><strong>Low-to-Moderate Complexity:</strong> Designed for rapid 3-click execution under high-pressure emergency conditions with high-contrast warning badges.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Municipal Engineer</strong><br>(Advanced technical literacy)</td>
+                            <td>Calibrate Ultrasonic Sensor Thresholds & Test Relays</td>
+                            <td>1. Access Station Configuration portal.<br>2. Update Yellow/Orange/Red water level trigger heights.<br>3. Run simulated test packet transmission.<br>4. Save and verify hardware relay status.</td>
+                            <td><strong>Moderate Complexity:</strong> Requires technical understanding of hydraulic thresholds and sensor calibration parameters.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Information Systems Integration (Data Mapping)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data (Raw Input)</th>
+                            <th>Information (Processed Data)</th>
+                            <th>Knowledge (Actionable Insight)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Sensor #04: Dist=1.4m, Rain=48mm/h, Time=02:15 AM</code></td>
+                            <td>Water level at Matutinao River bridge rose 35cm in 20 minutes, crossing the Orange Alert threshold (4.2m).</td>
+                            <td>Flash flood imminent in downstream Barangay Subangdaku within 45 minutes; trigger Level 2 evacuation protocol and sound localized sirens.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>System Logic (Algorithms & Pseudocode)</h4>
+                <p>The following algorithm evaluates incoming IoT water sensor data to determine flood hazard status and trigger emergency alerts:</p>
+                <div class="code-container">
+                    <pre><code>
+BEGIN EvaluateFloodRisk
+    INPUT station_id, current_water_level_m, rainfall_rate_mmh
+    
+    FETCH yellow_limit, orange_limit, red_limit FROM Station_Config WHERE id = station_id
+    
+    SET hazard_status = "NORMAL"
+    SET siren_trigger = FALSE
+    SET evacuation_level = 0
+
+    IF current_water_level_m >= red_limit OR (current_water_level_m >= orange_limit AND rainfall_rate_mmh > 50.0) THEN
+        SET hazard_status = "CRITICAL_RED_FLOOD"
+        SET siren_trigger = TRUE
+        SET evacuation_level = 3
+        CALL DispatchEmergencySMSBroadcast(station_id, "RED ALERT: Immediate evacuation mandatory!")
+        CALL EngageAutomatedSluiceGate(station_id, "LOCKDOWN")
+    ELSE IF current_water_level_m >= orange_limit THEN
+        SET hazard_status = "WARNING_ORANGE"
+        SET evacuation_level = 2
+    ENDIF
+    
+    CALL SaveTelemetryLog(station_id, current_water_level_m, rainfall_rate_mmh, hazard_status)
+    RETURN hazard_status, siren_trigger, evacuation_level
+END EvaluateFloodRisk
+                    </code></pre>
+                </div>
+
+                <h4>Backend Database Architecture</h4>
+                <p>Unlike traditional flat-file CSV logging (which suffers from concurrent write locking and data corruption during storms), HydroAlert implements a structured <strong>Relational Database Management System (PostgreSQL / TimescaleDB)</strong>:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Entity Table</th>
+                            <th>Primary & Foreign Keys</th>
+                            <th>Core Attributes & Data Types</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Stations</code></td>
+                            <td><strong>PK:</strong> <code>station_id</code> (INT)</td>
+                            <td><code>river_name</code> (VARCHAR), <code>location_lat</code> (FLOAT), <code>threshold_red</code> (FLOAT)</td>
+                        </tr>
+                        <tr>
+                            <td><code>Telemetry_Logs</code></td>
+                            <td><strong>PK:</strong> <code>log_id</code> (BIGINT)<br><strong>FK:</strong> <code>station_id</code> &rarr; <code>Stations</code></td>
+                            <td><code>water_level_m</code> (FLOAT), <code>rainfall_mmh</code> (FLOAT), <code>recorded_at</code> (TIMESTAMPTZ)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <!-- Usability Principles Evaluation -->
+            <article>
+                <h3>2.2 Usability Principles Evaluation</h3>
+                <p><strong>Learnability:</strong> Intuitive dashboard layout utilizing universal traffic-light color coding (Green = Normal, Yellow = Advisory, Red = Critical) allows new duty officers to interpret flood status within seconds without extensive training.</p>
+                <p><strong>Efficiency:</strong> High-priority emergency actions are designed for single-screen execution, minimizing navigation friction during stressful weather events.</p>
+                <p><strong>Error Handling & Prevention:</strong> Destructive commands (such as triggering city-wide evacuation sirens or locking sluice gates) require a two-step confirmation slider to prevent accidental actuation.</p>
+            </article>
+
+            <!-- Accessibility Analysis (WCAG 2.1 Standard) -->
+            <article>
+                <h3>2.3 Accessibility Analysis (WCAG 2.1 Standard)</h3>
+                <p><strong>Visual:</strong> Exceeds WCAG 2.1 AAA contrast standards (7:1 ratio). Critical alerts never rely on color alone, combining red warning badges with distinct icons (<code>&#9888;</code>) and explicit text labels (<code>CRITICAL FLOOD</code>).</p>
+                <p><strong>Auditory:</strong> Emergency status updates combine visual flashing banners with distinct high-decibel audio alarm chimes and mobile vibration pulses.</p>
+                <p><strong>Motor & Cognitive:</strong> Features large touch targets (minimum 48&times;48px), full keyboard navigation (<code>Tab</code> / <code>Enter</code> focus rings), and plain-language summaries to reduce cognitive load during crises.</p>
+            </article>
+        </section>
+
+        <!-- SECTION 3: ETHICS, FUTURE TECH & RECOMMENDATIONS -->
+        <section id="ethics-recommendations">
+            <h2>3.0 Ethics, Future Technology & Recommendations</h2>
+
+            <article>
+                <h3>3.1 Security, Privacy & Ethical Compliance</h3>
+                <p>HydroAlert complies strictly with <strong>Republic Act No. 10173 (Data Privacy Act of 2012)</strong> and the <strong>Philippines IT Code of Ethics</strong>. All IoT sensor telemetry transmissions are encrypted using <strong>TLS 1.3 / HTTPS</strong> to prevent malicious data spoofing. Evacuee registration records are anonymized and stored securely, ensuring citizen privacy while upholding the ethical obligation to protect public safety without spatial or socioeconomic bias.</p>
+            </article>
+
+            <article>
+                <h3>3.2 Future Computing: AI & Predictive Data Analytics</h3>
+                <p>Future iterations of HydroAlert will integrate <strong>Long Short-Term Memory (LSTM) neural networks</strong> to analyze historical precipitation and river flow curves, forecasting river crest heights <strong>4 to 6 hours before peak rainfall occurs</strong>. Additionally, Generative AI multi-lingual translation models will automatically convert evacuation advisories into local dialects and regional phrasing for community loudspeakers.</p>
+            </article>
+
+            <article>
+                <h3>3.3 Prioritized System Recommendations</h3>
+                <ol>
+                    <li><strong>High Priority:</strong> Implement a Progressive Web App (PWA) offline caching mechanism so residents can access evacuation maps and shelter statuses even during widespread cellular and power outages.</li>
+                    <li><strong>Medium Priority:</strong> Integrate secondary satellite communication modules (Starlink/LoRaWAN mesh backhaul) for mountain-headwater sensors vulnerable to landslide destruction.</li>
+                </ol>
+            </article>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer>
+        <p>&copy; 2026 CIS 1102/1104 Final Project | Department of Computer & Information Sciences</p>
+    </footer>
+
+</body>
+</html>

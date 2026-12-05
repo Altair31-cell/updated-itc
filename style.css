@@ -1,0 +1,214 @@
+/* GLOBAL CSS RESET & STYLING CONTROLS */
+:root {
+    --primary-color: #0b2545;       /* Deep Ocean Navy (Flood & Water Theme) */
+    --accent-color: #134074;        /* Slate Blue Accent */
+    --highlight-teal: #008080;      /* Deep Teal */
+    --light-bg: #f4f6f8;            /* Crisp Off-White Background */
+    --dark-text: #1d2d44;           /* High-Contrast Dark Slate Text */
+    --card-bg: #ffffff;             /* Pure White Container Card Background */
+    --code-bg: #0f172a;             /* Dark Abyssal Syntax Block Background */
+    --border-subtle: #cbd5e1;       /* Subtle Border Gray */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.65;
+    color: var(--dark-text);
+    background-color: var(--light-bg);
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER & NAVIGATION STYLING */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.8rem 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(11, 37, 69, 0.2);
+    border-bottom: 3px solid var(--highlight-teal);
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.7rem;
+    letter-spacing: 0.3px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 4px 12px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    background-color: var(--highlight-teal);
+    color: #ffffff;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* MAIN CONTENT CONTAINER */
+main {
+    max-width: 980px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: var(--card-bg);
+    margin-bottom: 32px;
+    padding: 35px;
+    border-radius: 8px;
+    border-top: 5px solid var(--accent-color);
+    box-shadow: 0 4px 12px rgba(11, 37, 69, 0.06);
+    scroll-margin-top: 120px;
+}
+
+h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-subtle);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+h3 {
+    color: var(--accent-color);
+    margin-top: 26px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+h4 {
+    color: var(--primary-color);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+ul, ol {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* DATA TABLE STYLING */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px 0;
+    font-size: 0.95rem;
+}
+
+table, th, td {
+    border: 1px solid var(--border-subtle);
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* CODE BLOCK DISPLAY STYLING */
+code {
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    background-color: #e2e8f0;
+    color: var(--primary-color);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.code-container {
+    background-color: var(--code-bg);
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 6px;
+    border-left: 4px solid var(--highlight-teal);
+    overflow-x: auto;
+    margin: 15px 0 24px 0;
+}
+
+.code-container pre {
+    margin: 0;
+}
+
+.code-container code {
+    background-color: transparent;
+    color: #e2e8f0;
+    padding: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+/* FOOTER STYLING */
+footer {
+    text-align: center;
+    padding: 24px 16px;
+    background-color: var(--primary-color);
+    color: #cbd5e1;
+    margin-top: 40px;
+    font-size: 0.92rem;
+    border-top: 3px solid var(--highlight-teal);
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 680px) {
+    header h1 {
+        font-size: 1.35rem;
+    }
+
+    nav ul li {
+        display: block;
+        margin: 6px 0;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
