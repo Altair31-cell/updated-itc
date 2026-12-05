@@ -8,6 +8,16 @@
 </head>
 <body>
 
+    <!--
+        CSS-ONLY TABS
+        The three radio inputs below control which section is visible.
+        They MUST stay as direct children of <body>, placed BEFORE <header> and <main>,
+        because style.css uses the sibling selector (~) to react to the checked tab.
+    -->
+    <input type="radio" name="tabs" id="tab-overview" class="tab-input" checked>
+    <input type="radio" name="tabs" id="tab-ucd" class="tab-input">
+    <input type="radio" name="tabs" id="tab-ethics" class="tab-input">
+
     <!-- NAVIGATIONAL HEADER -->
     <header>
         <div class="logo-container">
@@ -15,18 +25,18 @@
         </div>
         <nav aria-label="Primary Navigation">
             <ul>
-                <li><a href="#overview">1.0 SDG Overview</a></li>
-                <li><a href="#ucd-computing">2.0 UCD & Systems</a></li>
-                <li><a href="#ethics-recommendations">3.0 Ethics & Future</a></li>
+                <li><label for="tab-overview">1.0 SDG Overview</label></li>
+                <li><label for="tab-ucd">2.0 UCD & Systems</label></li>
+                <li><label for="tab-ethics">3.0 Ethics & Future</label></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- SECTION 1: SYSTEM OVERVIEW & SDG ALIGNMENT -->
+        <!-- TAB 1: SYSTEM OVERVIEW & SDG ALIGNMENT -->
         <section id="overview">
             <h2>1.0 System Overview & Sustainable Development Alignment</h2>
-            
+
             <article>
                 <h3>1.1 System Background & Core Purpose</h3>
                 <p><strong>HydroAlert</strong> is a real-time IoT river telemetry and multi-channel early warning platform engineered to monitor ultrasonic water level sensors and rainfall intensity metrics across critical riverbanks and bridges. Traditional disaster warning systems rely on manual river gauge observations and delayed radio broadcasts, which often fail to provide timely warnings to vulnerable urban populations during sudden nocturnal flash floods.</p>
@@ -52,7 +62,7 @@
             </article>
         </section>
 
-        <!-- SECTION 2: UCD & COMPUTING ANALYSIS -->
+        <!-- TAB 2: UCD & COMPUTING ANALYSIS -->
         <section id="ucd-computing">
             <h2>2.0 User-Centered Design & Computing Analysis</h2>
 
@@ -61,48 +71,52 @@
                 <h3>2.1 UCD & System Architecture Analysis</h3>
 
                 <h4>User Profiles & Task Complexity</h4>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>User Role & Skill Level</th>
-                            <th>Core Task</th>
-                            <th>Step-by-Step Breakdown</th>
-                            <th>Operational Difficulty Evaluation</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>DRRM Duty Officer</strong><br>(Intermediate technical literacy)</td>
-                            <td>Review Critical Flood Alert & Trigger Evacuation Broadcast</td>
-                            <td>1. Receive high-priority audio alarm on command center dashboard.<br>2. Inspect red-flagged station graph (Water level > 4.5m).<br>3. Verify downstream rainfall saturation rate.<br>4. Authorize and dispatch automated SMS/siren evacuation alert.</td>
-                            <td><strong>Low-to-Moderate Complexity:</strong> Designed for rapid 3-click execution under high-pressure emergency conditions with high-contrast warning badges.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Municipal Engineer</strong><br>(Advanced technical literacy)</td>
-                            <td>Calibrate Ultrasonic Sensor Thresholds & Test Relays</td>
-                            <td>1. Access Station Configuration portal.<br>2. Update Yellow/Orange/Red water level trigger heights.<br>3. Run simulated test packet transmission.<br>4. Save and verify hardware relay status.</td>
-                            <td><strong>Moderate Complexity:</strong> Requires technical understanding of hydraulic thresholds and sensor calibration parameters.</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User Role & Skill Level</th>
+                                <th>Core Task</th>
+                                <th>Step-by-Step Breakdown</th>
+                                <th>Operational Difficulty Evaluation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>DRRM Duty Officer</strong><br>(Intermediate technical literacy)</td>
+                                <td>Review Critical Flood Alert & Trigger Evacuation Broadcast</td>
+                                <td>1. Receive high-priority audio alarm on command center dashboard.<br>2. Inspect red-flagged station graph (Water level > 4.5m).<br>3. Verify downstream rainfall saturation rate.<br>4. Authorize and dispatch automated SMS/siren evacuation alert.</td>
+                                <td><strong>Low-to-Moderate Complexity:</strong> Designed for rapid 3-click execution under high-pressure emergency conditions with high-contrast warning badges.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Municipal Engineer</strong><br>(Advanced technical literacy)</td>
+                                <td>Calibrate Ultrasonic Sensor Thresholds & Test Relays</td>
+                                <td>1. Access Station Configuration portal.<br>2. Update Yellow/Orange/Red water level trigger heights.<br>3. Run simulated test packet transmission.<br>4. Save and verify hardware relay status.</td>
+                                <td><strong>Moderate Complexity:</strong> Requires technical understanding of hydraulic thresholds and sensor calibration parameters.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
                 <h4>Information Systems Integration (Data Mapping)</h4>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Data (Raw Input)</th>
-                            <th>Information (Processed Data)</th>
-                            <th>Knowledge (Actionable Insight)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>Sensor #04: Dist=1.4m, Rain=48mm/h, Time=02:15 AM</code></td>
-                            <td>Water level at Matutinao River bridge rose 35cm in 20 minutes, crossing the Orange Alert threshold (4.2m).</td>
-                            <td>Flash flood imminent in downstream Barangay Subangdaku within 45 minutes; trigger Level 2 evacuation protocol and sound localized sirens.</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data (Raw Input)</th>
+                                <th>Information (Processed Data)</th>
+                                <th>Knowledge (Actionable Insight)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>Sensor #04: Dist=1.4m, Rain=48mm/h, Time=02:15 AM</code></td>
+                                <td>Water level at Matutinao River bridge rose 35cm in 20 minutes, crossing the Orange Alert threshold (4.2m).</td>
+                                <td>Flash flood imminent in downstream Barangay Subangdaku within 45 minutes; trigger Level 2 evacuation protocol and sound localized sirens.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
                 <h4>System Logic (Algorithms & Pseudocode)</h4>
                 <p>The following algorithm evaluates incoming IoT water sensor data to determine flood hazard status and trigger emergency alerts:</p>
@@ -110,9 +124,9 @@
                     <pre><code>
 BEGIN EvaluateFloodRisk
     INPUT station_id, current_water_level_m, rainfall_rate_mmh
-    
+
     FETCH yellow_limit, orange_limit, red_limit FROM Station_Config WHERE id = station_id
-    
+
     SET hazard_status = "NORMAL"
     SET siren_trigger = FALSE
     SET evacuation_level = 0
@@ -127,7 +141,7 @@ BEGIN EvaluateFloodRisk
         SET hazard_status = "WARNING_ORANGE"
         SET evacuation_level = 2
     ENDIF
-    
+
     CALL SaveTelemetryLog(station_id, current_water_level_m, rainfall_rate_mmh, hazard_status)
     RETURN hazard_status, siren_trigger, evacuation_level
 END EvaluateFloodRisk
@@ -136,27 +150,29 @@ END EvaluateFloodRisk
 
                 <h4>Backend Database Architecture</h4>
                 <p>Unlike traditional flat-file CSV logging (which suffers from concurrent write locking and data corruption during storms), HydroAlert implements a structured <strong>Relational Database Management System (PostgreSQL / TimescaleDB)</strong>:</p>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Entity Table</th>
-                            <th>Primary & Foreign Keys</th>
-                            <th>Core Attributes & Data Types</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>Stations</code></td>
-                            <td><strong>PK:</strong> <code>station_id</code> (INT)</td>
-                            <td><code>river_name</code> (VARCHAR), <code>location_lat</code> (FLOAT), <code>threshold_red</code> (FLOAT)</td>
-                        </tr>
-                        <tr>
-                            <td><code>Telemetry_Logs</code></td>
-                            <td><strong>PK:</strong> <code>log_id</code> (BIGINT)<br><strong>FK:</strong> <code>station_id</code> &rarr; <code>Stations</code></td>
-                            <td><code>water_level_m</code> (FLOAT), <code>rainfall_mmh</code> (FLOAT), <code>recorded_at</code> (TIMESTAMPTZ)</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entity Table</th>
+                                <th>Primary & Foreign Keys</th>
+                                <th>Core Attributes & Data Types</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>Stations</code></td>
+                                <td><strong>PK:</strong> <code>station_id</code> (INT)</td>
+                                <td><code>river_name</code> (VARCHAR), <code>location_lat</code> (FLOAT), <code>threshold_red</code> (FLOAT)</td>
+                            </tr>
+                            <tr>
+                                <td><code>Telemetry_Logs</code></td>
+                                <td><strong>PK:</strong> <code>log_id</code> (BIGINT)<br><strong>FK:</strong> <code>station_id</code> &rarr; <code>Stations</code></td>
+                                <td><code>water_level_m</code> (FLOAT), <code>rainfall_mmh</code> (FLOAT), <code>recorded_at</code> (TIMESTAMPTZ)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </article>
 
             <!-- Usability Principles Evaluation -->
@@ -176,7 +192,7 @@ END EvaluateFloodRisk
             </article>
         </section>
 
-        <!-- SECTION 3: ETHICS, FUTURE TECH & RECOMMENDATIONS -->
+        <!-- TAB 3: ETHICS, FUTURE TECH & RECOMMENDATIONS -->
         <section id="ethics-recommendations">
             <h2>3.0 Ethics, Future Technology & Recommendations</h2>
 
